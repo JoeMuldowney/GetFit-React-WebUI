@@ -1,11 +1,9 @@
 import { apiFetch } from "@/utils/apifetch";
+import type { FoodPayload } from "@/types/nutritionType";
 
-interface MealPayload {
-  meal_items: Record<string, number>;
-}
 
-export const createMeal = async (payload: MealPayload) => {
-  return apiFetch("https://forgevitahq.com/api/meal", {
+export const createMeal = async (payload: FoodPayload) => {
+  return apiFetch("http://localhost:8000/api/meal", {
     method: "POST",
     body: JSON.stringify(payload),
   });

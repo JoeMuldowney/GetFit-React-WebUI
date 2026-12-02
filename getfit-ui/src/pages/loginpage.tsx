@@ -1,7 +1,7 @@
 import LoginForm from '@/forms/loginform'
 
 
-function LoginPage() {
+export function LoginPage() {
     return (
         <div className="min-h-screen flex items-center justify-center p-8">
             <div className="w-full max-w-6xl grid md:grid-cols-2 gap-12 items-center">
@@ -26,4 +26,3 @@ function LoginPage() {
     )
 }
 
-export default LoginPage;

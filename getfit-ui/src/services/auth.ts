@@ -8,7 +8,7 @@ interface LoginResponse {
 
 export async function loginUser(username: string, password: string): Promise<LoginResponse> {
     const payload: LoginPayload = { username, password };
-    const response = await fetch("https://forgevitahq.com/api/findmember", {
+    const response = await fetch("http://localhost:8000/api/findmember", {
     method: "POST",
     headers: {
         "Content-Type": "application/json"
@@ -22,4 +22,27 @@ export async function loginUser(username: string, password: string): Promise<Log
 
     const data: LoginResponse = await response.json();
     return data;
+}
+
+export async function LogoutUser(){
+
+        try {
+            
+
+            // delete stored token (UI responsibility stays here)
+            localStorage.delItem("getfitusertoken", data.access_token);
+            
+
+            navigate("/home");
+            setSuccess("Logout successfull!");
+        } catch (err) {
+        if (err instanceof Error) {
+          alert(err.message);
+        } else {
+          alert("Login failed");
+        }
+      }
+
+
+
 }

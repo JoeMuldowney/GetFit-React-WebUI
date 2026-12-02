@@ -3,7 +3,7 @@ import type { SyntheticEvent, ChangeEvent} from "react";
 //import { useUser, UserContext } from "@/context/usercontext";
 import {Button} from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import {useNutritionRows} from "@/hooks/nutritionhook";
+import { useNutritionRows } from "@/hooks/nutrition";
 import {BuildPayload} from "@/utils/nutritionpayload";
 import { createDrink } from "@/services/drinkservice";
 

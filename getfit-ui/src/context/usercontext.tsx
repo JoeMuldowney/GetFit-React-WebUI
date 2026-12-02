@@ -37,7 +37,7 @@ export function UserProvider({ children }: UserProviderProps) {
     }
 
     try {
-      const res = await fetch("https://forgevitahq.com/api/me", {
+      const res = await fetch("http://localhost:8000/api/me", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
