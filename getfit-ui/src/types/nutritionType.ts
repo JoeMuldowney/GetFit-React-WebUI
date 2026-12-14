@@ -7,9 +7,10 @@ export type NutrientCategory =
   | "other";
 
 export interface NutrientDefinition {
+  id: number;
   key: string;
   label: string;
-  category: NutrientCategory;
+  category: string;
   unit: string;
 }
 
@@ -33,7 +34,7 @@ export interface FoodPayload {
   food_group: string;
   serving_size: number;
   serving_unit: string;
-
+  
   nutrition: {
     calories?: number;
     protein?: number;
@@ -41,9 +42,8 @@ export interface FoodPayload {
     total_fat?: number;
 
     nutrients: {
-      key: string;
+      nutrient_id: number;
       amount: number;
-      unit: string;
     }[];
   };
 }

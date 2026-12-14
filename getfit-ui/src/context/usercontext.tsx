@@ -7,6 +7,7 @@ export interface UserProfile {
   fname: string;
   username: string;
   email?: string; 
+  avatar?: string;
 }
 
 

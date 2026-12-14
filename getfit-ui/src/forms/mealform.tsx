@@ -1,6 +1,6 @@
 
 import type { SyntheticEvent} from "react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -20,7 +20,8 @@ import { NutrientAccordion } from "@/components/nutrition/nutritionAccordion";
 
 import { useNutritionForm } from "@/hooks/useNutritionForm";
 
-import { nutrientDefinitions } from "@/data/nutritionData";
+import { getNutrients } from "@/services/nutrientservice";
+import type { NutrientDefinition } from "@/types/nutritionType";
 
 import { createMeal } from "@/services/mealservice";
 
@@ -31,6 +32,24 @@ function AddMeal() {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  const [nutrientDefinitions, setNutrientDefinitions] =
+    useState<NutrientDefinition[]>([]);
+
+  
+  useEffect(() => {
+  async function loadNutrients() {
+    try {
+      const data = await getNutrients();
+      setNutrientDefinitions(data);
+    } catch (err) {
+      console.error("Failed to load nutrients:", err);
+      setError("Unable to load nutrient definitions.");
+    }
+  }
+
+  loadNutrients();
+  }, []);
 
   const {
     form,
@@ -90,8 +109,8 @@ function AddMeal() {
       setLoading(true);
 
       const nutrients = form.selectedNutrients.flatMap(
-        (key) => {
-          const value = form.nutrients[key];
+        (nutrient_id) => {
+          const value = form.nutrients[nutrient_id];
 
           // An empty optional field is not reported.
           if (value === undefined || value.trim() === "") {
@@ -99,7 +118,7 @@ function AddMeal() {
           }
 
           const definition = nutrientDefinitions.find(
-            (item) => item.key === key
+            (item) => item.key === nutrient_id
           );
 
           if (!definition) return [];
@@ -108,13 +127,12 @@ function AddMeal() {
 
           if (amount === undefined) return [];
 
-          return [
-            {
-              key,
-              amount,
-              unit: definition.unit,
-            },
-          ];
+        return [
+          {
+            nutrient_id: definition.id,
+            amount,
+          },
+        ];
         }
       );
 
@@ -123,7 +141,7 @@ function AddMeal() {
         food_group: form.foodGroup.trim(),
         serving_size: servingSize,
         serving_unit: form.servingUnit,
-
+        
         nutrition: {
           calories: toOptionalNumber(form.calories),
           protein: toOptionalNumber(form.protein),
@@ -363,15 +381,14 @@ function AddMeal() {
 
             {/* ADDITIONAL NUTRITION */}
 
-            <NutrientAccordion
-              selectedNutrients={
-                form.selectedNutrients
-              }
-              values={form.nutrients}
-              onAdd={addNutrient}
-              onChange={updateNutrient}
-              onRemove={removeNutrient}
-            />
+          <NutrientAccordion
+            nutrientDefinitions={nutrientDefinitions}
+            selectedNutrients={form.selectedNutrients}
+            values={form.nutrients}
+            onAdd={addNutrient}
+            onChange={updateNutrient}
+            onRemove={removeNutrient}
+          />
 
             {error && (
               <div

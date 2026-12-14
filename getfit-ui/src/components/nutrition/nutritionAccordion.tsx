@@ -10,14 +10,15 @@ import {
 
 import { Button } from "@/components/ui/button";
 
-import {
-  nutrientDefinitions,
-  nutrientCategories,
-} from "@/data/nutritionData";
+import { nutrientCategories } from "@/data/nutritionData";
 
 import { NutrientInputs } from "./nutritionInputs";
 
+import type { NutrientDefinition } from "@/types/nutritionType";
+
 interface Props {
+  nutrientDefinitions: NutrientDefinition[];
+
   selectedNutrients: string[];
   values: Record<string, string>;
 
@@ -27,6 +28,7 @@ interface Props {
 }
 
 export function NutrientAccordion({
+  nutrientDefinitions,
   selectedNutrients,
   values,
   onAdd,
@@ -63,9 +65,7 @@ export function NutrientAccordion({
         <div className="flex flex-col sm:flex-row gap-2">
           <select
             value={selected}
-            onChange={(e) =>
-              setSelected(e.target.value)
-            }
+            onChange={(e) => setSelected(e.target.value)}
             className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
           >
             <option value="">
@@ -73,10 +73,7 @@ export function NutrientAccordion({
             </option>
 
             {availableNutrients.map((item) => (
-              <option
-                key={item.key}
-                value={item.key}
-              >
+              <option key={item.id} value={item.key}>
                 {item.label} ({item.unit})
               </option>
             ))}
@@ -92,10 +89,7 @@ export function NutrientAccordion({
         </div>
       </div>
 
-      <Accordion
-        type="multiple"
-        className="w-full"
-      >
+      <Accordion multiple className="w-full">
         {nutrientCategories.map((category) => {
           const categoryNutrients =
             nutrientDefinitions.filter(

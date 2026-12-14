@@ -23,7 +23,7 @@ export async function loginUser(username: string, password: string): Promise<Log
     const data: LoginResponse = await response.json();
     return data;
 }
-
+/*
 export async function LogoutUser(){
 
         try {
@@ -46,3 +46,4 @@ export async function LogoutUser(){
 
 
 }
+*/
