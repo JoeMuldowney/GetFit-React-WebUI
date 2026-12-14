@@ -1,6 +1,6 @@
 export async function RegUser(uname: string, pword: string, pwordverify: string, fname: string, lname: string, email: string) {
 
-        const response = await fetch("http://localhost:8000/api/addmember", {
+        const response = await fetch("https://forgevitahq.com/api/addmember", {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

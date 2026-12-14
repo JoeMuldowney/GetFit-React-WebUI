@@ -10,7 +10,7 @@ interface NutrientApiResponse {
 }
 
 export async function getNutrients(): Promise<NutrientDefinition[]> {
-  const response = await fetch("http://localhost:8000/api/nutrients");
+  const response = await fetch("https://forgevitahq.com/api/nutrients");
 
   if (!response.ok) {
     throw new Error("Failed to retrieve nutrients");

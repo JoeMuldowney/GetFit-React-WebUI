@@ -5,7 +5,7 @@ interface DrinkPayload {
 }
 
 export const createDrink = async (payload: DrinkPayload) => {
-  return apiFetch("http://localhost:8000/api/meal", {
+  return apiFetch("https://forgevitahq.com/api/meal", {
     method: "POST",
     body: JSON.stringify(payload),
   });
